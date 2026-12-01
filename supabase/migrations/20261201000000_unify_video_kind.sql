@@ -8,10 +8,17 @@
 -- 変えるのは kind と display_name だけ。event_id（例：261009_東京_映像_NA）は
 -- 運営の声・アンケートとの紐付けに使っているので変えない。
 --
+-- 適用済み（2026-12-01）。対象は次の8件だった：
+--   261009_東京_映像_NA（東京 映像（青山））
+--   261120_東京_映像_chatGPT / 261127_東京_映像_chatGPT / 261217_東京_映像_chatGPT（東京 映像）
+--   261210_福岡_映像_chatGPT / 261211_福岡_映像_chatGPT / 261221_福岡_映像_chatGPT / 261222_福岡_映像_chatGPT（福岡 映像）
+--
 -- ロールバック：
 --   update public.events set kind = '映像',
 --          display_name = replace(display_name, '映像制作', '映像')
---    where event_id in (<下の select で控えた event_id>);
+--    where event_id in ('261009_東京_映像_NA', '261120_東京_映像_chatGPT', '261127_東京_映像_chatGPT',
+--                       '261217_東京_映像_chatGPT', '261210_福岡_映像_chatGPT', '261211_福岡_映像_chatGPT',
+--                       '261221_福岡_映像_chatGPT', '261222_福岡_映像_chatGPT');
 
 begin;
 
