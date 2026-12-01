@@ -765,7 +765,7 @@ textarea.form-input{resize:none;min-height:120px;line-height:1.6}
 <div class="form-group">
 <label class="form-label">種別</label>
 <div class="chip-group" id="adminKindChips"></div>
-<input type="text" class="form-input" id="adminKindOther" placeholder="種別を入力...（例：映像）" style="display:none;margin-top:8px" oninput="updateSessionPreview()">
+<input type="text" class="form-input" id="adminKindOther" placeholder="種別を入力...（例：テクノ）" style="display:none;margin-top:8px" oninput="updateSessionPreview()">
 </div>
 
 <!-- 使用AI -->
@@ -2045,7 +2045,7 @@ function switchTab(tab) {
 // 回は events テーブルで管理する（EVENT ID = YYMMDD_土地名_種別_使用AI）。
 // 同じ日に複数の回を登録できる。旧 sessions テーブルには書き込まない。
 var DEFAULT_LOCATIONS = ['東京', '大阪', '福岡', '佐賀', '静岡'];
-var KIND_OPTIONS = ['BA', 'ADV', '体験会'];
+var KIND_OPTIONS = ['BA', 'ADV', '映像制作', '体験会'];
 var AI_OPTIONS = ['クロード', 'コパイロット', 'NA'];
 var _selectedAdminLocation = '';
 var _selectedKind = 'BA';
