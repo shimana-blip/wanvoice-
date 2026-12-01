@@ -117,6 +117,7 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: 4096,
+        temperature: 0, // 同じ開催で押し直しても同じ論点になるように
         system: SYSTEM_PROMPT,
         messages: [{ role: "user", content: userText }],
       }),

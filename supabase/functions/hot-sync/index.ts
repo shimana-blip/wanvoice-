@@ -94,7 +94,8 @@ Deno.serve(async (req: Request) => {
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 4096,
+        max_tokens: 8192,
+        temperature: 0, // 押し直しても同じ束ね方になるように
         system: SYSTEM_PROMPT,
         messages: [{ role: "user", content: `次の声を意味で束ねてください:\n\n${listed}` }],
       }),

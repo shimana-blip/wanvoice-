@@ -15,7 +15,9 @@ A.I.KEN リスキリングキャンプの運営データについて、運営メ
 - 母数が少ない数字を根拠に断定しないでください。件数を添えて述べてください。
 - 運営の声は「問題を記録する」性質のデータです。改善点が多いことを
   そのまま「評判が悪い」と解釈しないでください。
-- 回答は日本語で、簡潔に。箇条書きは必要なときだけ。`;
+- 回答は日本語で、簡潔に。箇条書きは必要なときだけ。
+- Markdown記法（**太字**、# 見出し、--- 区切り線）は使わず、普通の文章で書いてください。
+- 「本文に含めた件数」が総数より少ない場合、原文はその件数分しか見ていないことを、必要に応じて断ってください。`;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -84,6 +86,7 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: 1024,
+        temperature: 0, // 同じ質問には同じ答えを返すように
         system: SYSTEM_PROMPT,
         messages: withContext,
       }),
